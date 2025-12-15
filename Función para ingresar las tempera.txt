@@ -1,0 +1,47 @@
+# Función para ingresar las temperaturas diarias
+def ingresar_temperaturas(24.5, 25.2, 23.8, 26.1, 27.0, 25.7, 24.9):
+    """
+    Solicita al usuario las temperaturas diarias y las almacena en una lista.
+    Retorna:
+        list: Una lista de temperaturas.
+    """
+    temperaturas = [24.5, 25.2, 23.8, 26.1, 27.0, 25.7, 24.9]
+    dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    for dia in dias:
+        while True:
+            try:
+                temperatura = float(input(f"Ingrese la temperatura del {dia}: "))
+                temperaturas.append(temperatura)
+                break
+            except ValueError:
+                print("Error: Ingrese un número válido.")
+    return temperaturas
+
+# Función para calcular el promedio de las temperaturas
+def calcular_promedio(temperaturas):
+    """
+    Calcula el promedio de las temperaturas proporcionadas.
+    Parámetros:
+        temperaturas (list): Una lista de temperaturas.
+    Retorna:
+        float: El promedio de las temperaturas.
+    """
+    if not temperaturas:
+        return 0  # Evitar división por cero si no hay temperaturas
+    return sum(temperaturas) / len(temperaturas)
+
+# Función para mostrar el resultado al usuario
+def mostrar_resultado(promedio):
+    """
+    Muestra el promedio calculado al usuario.
+    Parámetros:
+        promedio (float): El promedio de las temperaturas.
+    Retorna:
+        None
+    """
+    print(f"El promedio semanal de temperatura es: {promedio:.2f}")
+
+# Flujo principal del programa
+temperaturas = ingresar_temperaturas(24.5, 25.2, 23.8, 26.1, 27.0, 25.7, 24.9)
+promedio = calcular_promedio(temperaturas)
+mostrar_resultado(promedio)

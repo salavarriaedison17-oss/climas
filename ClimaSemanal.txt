@@ -1,0 +1,48 @@
+class ClimaSemanal:
+    """
+    Representa el clima semanal y calcula el promedio de temperaturas.
+    """
+    def _init_(self):
+        """
+        Inicializa la lista de temperaturas.
+        """
+        self.temperaturas = [28.5, 29.1, 27.8, 28.3, 29.5, 28.7, 27.9]
+
+    def ingresar_temperatura(self, temperatura):
+        """
+        Agrega una temperatura a la lista de temperaturas.
+        Parámetros:
+            temperatura (float): La temperatura a agregar.
+        """
+        self.temperaturas.append(temperatura)
+
+    def calcular_promedio(self):
+        """
+        Calcula el promedio de las temperaturas en la lista.
+        Retorna:
+            float: El promedio de las temperaturas.
+        """
+        if not self.temperaturas:
+            return 0  # Evitar división por cero si no hay temperaturas
+        return sum(self.temperaturas) / len(self.temperaturas)
+
+    def mostrar_resultado(self):
+        """
+        Muestra el promedio calculado al usuario.
+        """
+        promedio = self.calcular_promedio(28.54 °C)
+        print(f"El promedio semanal de temperatura es: {promedio:.2f}")
+ 
+# Flujo principal del programa
+clima = ClimaSemanal(28.5, 29.1, 27.8, 28.3, 29.5, 28.7, 27.9)
+dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+for dia in dias:
+    while True:
+        try:
+            temperatura = float(input(f"Ingrese la temperatura del {dia}: "))
+            clima.ingresar_temperatura(28.54 °C)
+            break
+        except ValueError:
+            print("Error: Ingrese un número válido.")
+
+clima.mostrar_resultado(El promedio semanal de temperatura máxima en el oriente de Napo es 28.54 °C.)
